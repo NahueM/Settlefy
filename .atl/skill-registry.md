@@ -5,7 +5,7 @@ Generated on: 2026-07-04
 
 ## Scan Summary
 
-- Project skill directories scanned: `.claude/skills/`, `.gemini/skills/`, `.agent/skills/`, `skills/`.
+- Project skill directories scanned: `.agents/skills/`, `.claude/skills/`, `.gemini/skills/`, `.agent/skills/`, `skills/`.
 - User skill directories scanned: `~/.config/opencode/skills/`, `~/.agents/skills/`.
 - Skipped SDD framework skills, `_shared`, and `skill-registry`.
 - Project convention files found: none.
@@ -23,6 +23,7 @@ Generated on: 2026-07-04
 | `issue-creation` | Creating GitHub issues, bug reports, or feature requests. | `/home/nahuelinux/.config/opencode/skills/issue-creation/SKILL.md` |
 | `judgment-day` | Judgment Day, dual/adversarial review, `juzgar`. | `/home/nahuelinux/.config/opencode/skills/judgment-day/SKILL.md` |
 | `skill-creator` | New skills, agent instructions, documenting AI usage patterns. | `/home/nahuelinux/.config/opencode/skills/skill-creator/SKILL.md` |
+| `typescript-expert` | TypeScript and JavaScript expert with type-level programming, performance optimization, migration strategies, and modern tooling. | `/home/nahuelinux/dev/Settlefy/.agents/skills/typescript-expert/SKILL.md` |
 | `work-unit-commits` | Implementation, commit splitting, chained PRs, reviewable work units. | `/home/nahuelinux/.config/opencode/skills/work-unit-commits/SKILL.md` |
 
 ## Compact Rules
@@ -111,6 +112,17 @@ Generated on: 2026-07-04
 - Keep `SKILL.md` concise and move examples, schemas, fixtures, and edge cases into local references/assets.
 - Required sections: Activation Contract, Hard Rules, Decision Gates, Execution Steps, Output Contract, References.
 - Do not add a `Keywords` section; keep trigger words in `description`.
+
+### typescript-expert
+
+- Inspect project setup first: TypeScript version, Node version, package scripts, tsconfig, tooling, paths, and monorepo markers.
+- Use internal read/search tools before shell commands; use shell only for diagnostics or validation.
+- Respect existing import style, `baseUrl`, `paths`, scripts, and monorepo project references.
+- Prefer strict domain modeling with branded types for IDs, money, hours, and other critical primitives.
+- Use `satisfies`, const assertions, type-only imports, and explicit exported types to preserve inference and avoid circular type issues.
+- Diagnose slow or deep types with `tsc --extendedDiagnostics`; simplify recursion, large unions, and intersection-heavy types.
+- TypeScript `paths` affect compile-time only; do not assume runtime resolution without bundler/runtime support.
+- Validate with one-shot commands such as `npm run -s typecheck`, `npx tsc --noEmit`, or `npx vitest run`; avoid watch/serve processes.
 
 ### work-unit-commits
 

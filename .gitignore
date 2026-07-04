@@ -25,6 +25,7 @@ Thumbs.db
 .vscode/
 
 # Local tooling caches
+.atl/
 .turbo/
 .vite/
 *.tsbuildinfo
