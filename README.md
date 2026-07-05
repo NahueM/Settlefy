@@ -4,12 +4,13 @@ Settlefy is a local-first billing MVP for contractors and freelancers who need t
 
 ## Current status
 
-This repository is in the planning/scaffolding stage.
+This repository is in the local-first billing MVP implementation stage.
 
 - SDD planning artifacts live in Engram.
 - The app starts as a single-user, local-first MVP.
-- Supabase/PostgreSQL/Auth/RLS are deferred until the product needs hosted persistence.
-- No application code has been implemented yet.
+- Current code includes a runnable React + Vite + TypeScript shell, domain services for the core billing workflow, in-memory test fixtures, and a demo dashboard summary.
+- Data is local-only for the MVP. Browser-local storage can be cleared by the user, browser, profile reset, or device loss, so production use needs export/import backups before relying on it.
+- Supabase/PostgreSQL/Auth/RLS are deferred until the product needs hosted persistence; repository interfaces under `src/shared/persistence` are the future adapter seam.
 
 ## MVP direction
 
@@ -26,7 +27,23 @@ Core MVP capabilities:
 - Settings
 - Dashboard summary
 
-## Planned stack
+## Local commands
+
+```bash
+npm install
+npm run -s typecheck
+npm run -s test -- --run
+```
+
+Do not use production build as routine validation for this project.
+
+## Local data and backup risk
+
+The MVP is intentionally local-first and single-user. That keeps the first iteration simple, but it also means local browser data is not a durable backup. Before using Settlefy for real billing records, add an explicit export/import backup flow or wire a hosted adapter.
+
+Future Supabase work should replace repository implementations behind the existing persistence contracts instead of calling Supabase directly from UI components.
+
+## Stack
 
 | Area | Choice |
 |---|---|
@@ -43,32 +60,20 @@ Core MVP capabilities:
 ```txt
 src/
   app/
-  components/
-    layout/
-    shared/
-    ui/
-  data/
-    local/
-    mappers/
-    seed/
-  domain/
-    entities/
-    repositories/
-    services/
-    valueObjects/
-  features/
-    auth/
-    dashboard/
+  modules/
+    billing-periods/
     clients/
-    workLogs/
-    billingPeriods/
-    billingGeneration/
+    dashboard/
     invoices/
-    settlementEmails/
     settings/
-  lib/
-  routes/
-  types/
+    work-logs/
+  shared/
+    domain/
+    persistence/
+    ui/
+    utils/
+  test/
+    fixtures/
 tests/
   unit/
   integration/
@@ -76,4 +81,4 @@ tests/
 
 ## Next step
 
-Install the app tooling, rerun SDD init so tests/linting are detected, then start the first implementation slice.
+Run one-shot typecheck and test validation after each SDD slice, then continue through verification/archive once the local-first MVP is complete.
